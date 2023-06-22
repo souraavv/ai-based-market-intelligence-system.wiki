@@ -17,7 +17,6 @@ bash Anaconda3-2020.07-Linux-x86_64.sh
 echo 'export PATH="~/anaconda/bin:$PATH"' >> ~/.bashrc
 
 # Update the current shell session with the modified PATH
-
 source .bashrc
 ```
 
