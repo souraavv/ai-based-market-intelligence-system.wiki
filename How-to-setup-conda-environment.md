@@ -6,13 +6,20 @@
 
 2. In case if you want to install only from terminal or shell program [click here](https://stackoverflow.com/questions/28852841/install-anaconda-on-ubuntu-or-linux-via-command-line). 
 
-&emsp;&emsp;`wget https://repo.anaconda.com/archive/Anaconda3-2020.07-Linux-x86_64.sh`
+```bash
+# Download Anaconda installer
+wget https://repo.anaconda.com/archive/Anaconda3-2020.07-Linux-x86_64.sh
 
-&emsp;&emsp;`bash Anaconda3-2020.07-Linux-x86_64.sh`
+# Run the Anaconda installer script
+bash Anaconda3-2020.07-Linux-x86_64.sh
 
-&emsp;&emsp;`echo 'export PATH="~/anaconda/bin:$PATH"' >> ~/.bashrc`
+# Add Anaconda to the PATH environment variable
+echo 'export PATH="~/anaconda/bin:$PATH"' >> ~/.bashrc
 
-&emsp; &emsp;`source .bashrc`
+# Update the current shell session with the modified PATH
+
+source .bashrc
+```
 
 The above is a sample version. For latest version you can refer [this](https://repo.anaconda.com/archive/)
 
@@ -20,14 +27,23 @@ The above is a sample version. For latest version you can refer [this](https://r
 
 4. We have provided you with the dependency file **environment.yml**. Directly setup the environment using that file
 
-&emsp;&emsp;`conda env create -f environment.yml`
+```bash
+# Create a new environment from the envrionment.yml file
+conda env create -f environment.yml
+```
 
 5. Activate the new environment: 
 
-&emsp;&emsp;`conda activate myenv`
+```bash
+# Activate the newly setup environment (replace the myenv with the name of environment)
+conda activate myenv
+```
 
 6. Verify that the new environment was installed correctly:
 
-&emsp;&emsp;`conda env list`
+```bash
+# To list all the packages and version in the current environment
+conda env list
+```
 
 For more detailed information check [this](https://conda.io/projects/conda/en/latest/user-guide/tasks/manage-environments.html#activating-an-environment)
