@@ -10,4 +10,5 @@ Welcome to the market-intelligence-tool wiki!
 - [How to add new crop in the crawling pipeline](./how-to-add-new-crop-in-the-crawling-pipeline)
 - [How to modify/delete/add data to firebase](./how-to-add-data-to-firebase)
 - [How to setup selenium](./how-to-setup-selenium)
+- [How to add a new component to the existing pipeline](./how-to-add-a-new-component-to-the-existing-pipeline)
 
