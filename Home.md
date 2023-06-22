@@ -6,3 +6,7 @@ Welcome to the market-intelligence-tool wiki!
 - [How to setup proxy](./How-to-setup-proxy)
 - [How to add new market in the crawling pipeline](./How-to-add-new-market-in-the-crawling-pipeline)
 - [How to setup conda environment](./how-to-setup-conda-environment)
+- [How to setup cronjob](./how-to-setup-cronjob)
+- [How to add new crop in the crawling pipeline](./how-to-add-new-crop-in-the-crawling-pipeline)
+- [How to modify/delete/add data to firebase](./how-to-add-data-to-firebase)
+
