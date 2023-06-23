@@ -35,3 +35,8 @@ env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY python3 iitd-login
 > **NOTE**: logs will be redirected to stdout for debugging.
 
 5. Detach from tmux using **Ctrl-b + d** keyboard shortcut.
+
+6. Attach to same tmux session using the following command:
+```bash
+tmux attach -t proxy
+```
