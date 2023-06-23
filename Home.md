@@ -2,6 +2,8 @@ Welcome to the market-intelligence-tool wiki!
 
 ## Table of Contents
 
+### How to's ?
+
 - [How to handle if data is not crawled because of proxy expired](./How-to-handle-if-data-is-not-crawled-because-of-proxy-expired)
 - [How to setup research proxy](./How-to-setup-research-proxy)
 - [How to add new market in the crawling pipeline](./How-to-add-new-market-in-the-crawling-pipeline)
@@ -11,4 +13,11 @@ Welcome to the market-intelligence-tool wiki!
 - [How to modify/delete/add data to firebase](./how-to-add-data-to-firebase)
 - [How to setup selenium](./how-to-setup-selenium)
 - [How to add a new component to the existing pipeline](./how-to-add-a-new-component-to-the-existing-pipeline)
+
+
+***
+### Code Documentation
+
+
+
 
