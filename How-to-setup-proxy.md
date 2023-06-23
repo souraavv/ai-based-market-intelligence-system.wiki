@@ -19,14 +19,19 @@ export HTTPS_PROXY=http://xen03.iitd.ac.in:3128
 export NO_PROXY=http://xen03.iitd.ac.in:3128
 ```
 
-3. For executing script in the background execute following command from shell:
+3. Launch tmux session using following command:
 ```bash
-env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY python3 iitd-login.py
+tmux new -s proxy
 ```
-> **NOTE**: logs will be redirected to syslog.
+> **NOTE**: If tmux package is not found use following command to install tmux package
+```bash
+sudo apt install tmux
+```
 
-4. For executing script in the foreground (for debugging purposes) execute following command from shell:
+4. Execute following command from shell:
 ```bash
 env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY python3 iitd-login.py -d
 ```
 > **NOTE**: logs will be redirected to stdout for debugging.
+
+5. Detach from tmux using **Ctrl-b + d** keyboard shortcut.
