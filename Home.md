@@ -5,7 +5,7 @@ Welcome to the market-intelligence-tool wiki!
 ### How to's ?
 
 - [How to handle if data is not crawled because of proxy expired](./How-to-handle-if-data-is-not-crawled-because-of-proxy-expired)
-- [How to setup research proxy](./How-to-setup-research-proxy)
+- [How to setup research proxy](./How-to-setup-proxy)
 - [How to add new market in the crawling pipeline](./How-to-add-new-market-in-the-crawling-pipeline)
 - [How to setup conda environment](./how-to-setup-conda-environment)
 - [How to setup cronjob](./how-to-setup-cronjob)
