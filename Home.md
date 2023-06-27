@@ -20,4 +20,14 @@ Welcome to the market-intelligence-tool wiki!
 
 
 
+***
+### Dataset websites
+
+#### [Agmarkent.gov.in](https://agmarknet.gov.in/) 
+
+Description 
+The website has different sections like About the site, Dashboard and Register for Agriculture Market. These provide information about the web application, details of all messages/advisories sent by all users so far and how farmers can register themselves for different services.
+Market Information about the price and arrival etc. for the agricultural produce is very vital to the farmers taking proper production and marketing decisions. The existence and dissemination of complete and accurate market information is key to achieve both operational and pricing efficiency in the marketing system.
+
+
 
