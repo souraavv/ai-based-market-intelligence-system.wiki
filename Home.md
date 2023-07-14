@@ -21,7 +21,7 @@ Welcome to the market-intelligence-tool wiki!
 
 #### Forecast models
 
-- [TCN](./Temporal-Convolution-Networks-Time-series-forecasting-models)
+- [Temporal Convolution Networks](./Temporal-Convolution-Networks-Time-series-forecasting-models)
 
 #### Recommendation models
 
