@@ -317,7 +317,7 @@ The `split_train_and_test_data` function splits the merged prices data into trai
 
 # API's
 
-1. Create an instance of the class TCNModel
+## Create an instance of the class TCNModel
 ```python
     tcn_model = TCNModel(target_state='rajasthan', target_mandi = 'kota',
                          surrogate_state='madhya pradesh', surrogate_mandi = 'mahidpur', 
@@ -333,20 +333,21 @@ The `split_train_and_test_data` function splits the merged prices data into trai
 - `commodity` refers to the crop name for which forecast will get generated
 
 
-2. Forecast 
+## Daily forecast 
 
 ```python
 tcn_model.forecast(till_date='%Y-%m-%d')
-`
+```
 - A sample for date is 2006-12-31
 - This will generate the forecast and recommendation up-till the `till_date`
+- Although the `till_date` is set default to the today's date. 
+- In case of any issue model didn't run in the cronjob, `till_date` when set to the today's date, will make sure to cover up all 
+  lag caused till today
 
-
-3. Run experiment 
+## Run experiment 
 
 ```python
 tcn_model.run_experiment(start_date = '2014-01-01', end_date = '2020-12-31')
-
 ```
 
 - In case if you want to run the experiment i.e to generate the forecast in the given range [`start_date`, `end_date`], then this api will do that
