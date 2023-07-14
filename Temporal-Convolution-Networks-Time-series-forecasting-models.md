@@ -313,3 +313,40 @@ The `split_train_and_test_data` function splits the merged prices data into trai
 - First model is loaded to the memory. Then, `prepare_forecast_input(...)` is called to prepare input to the model
 - After that forecast are generated using `predict` 
 - All the forecast are persist to the local disk for further processing by prospect theory
+
+
+# API's
+
+1. Create an instance of the class TCNModel
+```python
+    tcn_model = TCNModel(target_state='rajasthan', target_mandi = 'kota',
+                         surrogate_state='madhya pradesh', surrogate_mandi = 'mahidpur', 
+                         lag_days=3, training_start_date='2006-01-01', recommendation_start_date='2008-01-01',
+                         commodity='soyabean')
+```
+
+- `target_state` and `target_mandi` refers to the state and mandi for which we are aiming to generate forecast
+- `surrogate_state` and `surrogate_mandi` refers to the surrogate mandi and state to which it belongs
+- `lag_days` are computed based on the maximum correlation between the surrogate mandi prices and target mandi prices
+- `training_start_date` : This is default set to 2006-Jan and this is also the earliest point of the mandi prices data that we have. Model will start picking the training data from this date
+- `recommendation_start_date`: From which date you want to generate the forecast and recommendation for the farmer cooperatives
+- `commodity` refers to the crop name for which forecast will get generated
+
+
+2. Forecast 
+
+```python
+tcn_model.forecast(till_date='%Y-%m-%d')
+`
+- A sample for date is 2006-12-31
+- This will generate the forecast and recommendation up-till the `till_date`
+
+
+3. Run experiment 
+
+```python
+tcn_model.run_experiment(start_date = '2014-01-01', end_date = '2020-12-31')
+
+```
+
+- In case if you want to run the experiment i.e to generate the forecast in the given range [`start_date`, `end_date`], then this api will do that
