@@ -344,7 +344,7 @@ tcn_model.forecast(till_date='%Y-%m-%d')
 - In case of any issue model didn't run in the cronjob, `till_date` when set to the today's date, will make sure to cover up all 
   lag caused till today
 
-## Run experiment 
+## Run experiment for a range of dates 
 
 ```python
 tcn_model.run_experiment(start_date = '2014-01-01', end_date = '2020-12-31')
