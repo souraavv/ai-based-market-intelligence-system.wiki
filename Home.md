@@ -21,11 +21,11 @@ Welcome to the market-intelligence-tool wiki!
 
 #### Forecast models
 
-- [TCN](./Temporal-Convolution-Networks - Time-series forecasting models)
+- [TCN](./Temporal-Convolution-Networks-Time-series-forecasting-models)
 
 #### Recommendation models
 
-- [Working of prospect theory] (./Prospect-Theory)
+- [Working of prospect theory](./Prospect-Theory)
 
 
 ***
