@@ -221,3 +221,95 @@ The `prepare_forecast_input` function prepares the forecast input data for makin
 8. The `forecast_input` is returned from the function.
 
 
+## Split Train and Test Data
+
+```python
+    def split_train_and_test_data(self, merged_prices_df: pd.DataFrame):
+        logging.debug(msg="Spliting of train and test called!")
+        merged_prices = merged_prices_df[[self.target_mandi, self.surrogate_mandi]].values                    
+        train_data, test_data = np.array(merged_prices[:-(self.OUTPUT_SIZE), :]), np.array(merged_prices[-(self.OUTPUT_SIZE):, :]) 
+        return train_data, test_data
+```
+
+The `split_train_and_test_data` function splits the merged prices data into training and testing datasets.
+
+### Parameters
+
+- `merged_prices_df`: A Pandas DataFrame containing merged prices data.
+
+### Returns
+
+- `train_data`: NumPy array representing the training data.
+- `test_data`: NumPy array representing the testing data.
+
+### Steps
+
+1. The function retrieves the target and surrogate mandi columns from `merged_prices_df` and assigns them to the `merged_prices` variable.
+2. The `merged_prices` array is split into `train_data` and `test_data` using array slicing.
+   - `train_data` includes all rows except the last `self.OUTPUT_SIZE` rows.
+   - `test_data` includes only the last `self.OUTPUT_SIZE` rows.
+3. The `train_data` and `test_data` arrays are returned from the function.
+
+
+## Generate forecasts and persist 
+
+```python
+   def generate_forecasts_and_persist(self, model_id: int, merged_prices_df: pd.DataFrame, day: int, 
+                        retrain_day: bool, learning_rate, 
+                        batch_size)-> None:
+        # If the is the retrain day (which happen every self.RETRAIN_FREQUENCY) we first retrain the model and save back the fresh model
+        if retrain_day == True:
+            # Generate the fresh pertubed dataset, since new 15 days get added
+            logging.debug(msg=f''' [TRAINING DAY]: For Model : [{model_id}], Day : {day + 1} 
+                                   This is a training Day, Prediction will happen after training ''')
+            training_data, _ = self.split_train_and_test_data(merged_prices_df=merged_prices_df)
+            training_input, training_output = self.prepare_training_data(training_data=training_data)
+            training_input, training_output, input1_scaler, input2_scaler, output_scaler =  self.scale_and_transform_data(training_input=training_input, training_output=training_output)
+            training_output = np.expand_dims(training_output, axis = 2)
+            ''' Train the model for the input and corresponding output'''
+            tcn_model = self.train_model(training_input=training_input, training_output=training_output, 
+                                         learning_rate=learning_rate, batch_size=batch_size) 
+            ''' Save the TCN model, so that later it can use for forecasts  '''
+            tcn_model.save(os.path.join(self.saved_model_dir, f'model_{model_id}'), include_optimizer=False) 
+            ''' Save the scalers used for input and output '''
+            joblib.dump(input1_scaler, os.path.join(self.saved_scaler_dir, f'model_{model_id}', f'input_scaler_{self.target_mandi}.save'))
+            joblib.dump(input2_scaler, os.path.join(self.saved_scaler_dir, f'model_{model_id}', f'input_scaler_{self.surrogate_mandi}.save'))
+            joblib.dump(output_scaler, os.path.join(self.saved_scaler_dir, f'model_{model_id}', 'output_scaler.save'))
+           
+       ...
+
+```
+
+### Steps
+- If the day is model retrain day, then first model is trained on the fresh data upto that day
+- First `split_train_and_test_data(...)` is called to split the train and test data
+- Then `prepare_training_data(...)` data is called to bring the data into desire Input format
+- Also the input and output are scaled and transformed using `scale_and_transform_data(...)`
+- After that new tcn model is trained `train_model(...)` and model is saved to the persistence storage
+- And input and output scaler are saved, to used later scaling and inverse transformation
+
+
+```python
+        ...
+
+        ''' Load the TCN model from the disk to the memory for the forecasts ''' 
+        tcn_model = load_model(os.path.join(self.saved_model_dir, f'model_{model_id}'))
+        ''' Prepare data for forecasting (from past 60 days prices (target mandi prices, surrogate mandi prices) as input )'''
+        forecast_input = self.prepare_forecast_input(merged_prices_df=merged_prices_df, model_id=model_id)
+        ''' Generate forecast using the loaded TCN model'''
+        forecast_output = tcn_model.predict(forecast_input)
+        ''' Inverse transforms, since input is in transformed space, we inverse transform so that prices get back to their original domain'''
+        output_scaler = joblib.load(os.path.join(self.saved_scaler_dir, f'model_{model_id}', 'output_scaler.save'))
+        forecast_output = output_scaler.inverse_transform(forecast_output)
+        forecast_output = forecast_output[0, :] 
+        ''' Persist the output to the disk '''
+        persist_day_df = pd.DataFrame(data={'FORECASTS': forecast_output.tolist()})
+        persist_day_df.to_csv(os.path.join(self.raw_forecasted_dir, f'model_{model_id}', 'day_0.csv'), index=False)
+        
+```
+
+### Steps
+- This activity happen daily, we forecast based on the model which is saved in local storage
+- First model is loaded to the memory. Then, `prepare_forecast_input(...)` is called to prepare input to the model
+- After that forecast are generated using `predict` 
+- All the forecast are persist to the local disk for further processing by prospect theory
