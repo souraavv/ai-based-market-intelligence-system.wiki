@@ -13,11 +13,21 @@ Welcome to the market-intelligence-tool wiki!
 - [How to modify/delete/add data to firebase](./how-to-add-data-to-firebase)
 - [How to setup selenium](./how-to-setup-selenium)
 - [How to add a new component to the existing pipeline](./how-to-add-a-new-component-to-the-existing-pipeline)
+- [How to crawl from Agmarknet](./How-to-crawl-from-agmarknet)
+- [How to setup crawler to the odk data](./How-to-setup-crawler-to-the-odk-data)
 
 
 ***
 ### Code Documentation
 
+#### Crawlers
+
+- [AGMARKNET](AGMARKNET)
+
+
+#### Imputation 
+
+- [ARIMA Imputation](./ARIMA-Imputation)
 
 #### Forecast models
 
