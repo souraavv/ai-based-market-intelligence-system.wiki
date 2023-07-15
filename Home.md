@@ -35,7 +35,7 @@ Welcome to the market-intelligence-tool wiki!
 
 ### File hierarchy
 
-
+```
 market_intelligence_system
 ├── code
 │   ├── crawler
@@ -201,7 +201,6 @@ market_intelligence_system
     ├── seasonalAnalysis.ipynb
     └── weeklySeasonalAnalysis.ipynb
 
-115 directories, 176 files
-
+```
 
 
