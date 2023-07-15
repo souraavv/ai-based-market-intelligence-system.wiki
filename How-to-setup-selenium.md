@@ -14,6 +14,8 @@ sudo apt-get install google-chrome-stable
 sudo apt-get install chromium-chromedriver
 ```
 
+- Note: It's important to have compatible version of chromedriver with the current chrome. If chrome is already install, then check the version of chrome and then check [this](https://chromedriver.chromium.org/downloads) to get the right version of chromedriver. Note `sudo apt-get install chromium-chromedriver` is optional, you can also download from [here](https://chromedriver.chromium.org/downloads) by checking the compatible version with the existing chrome browser.
+
 - Import Selenium in your Python script:
 
 ```python
