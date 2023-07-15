@@ -60,7 +60,7 @@ market_intelligence_system
 │   │       └── tcn
 │   │           ├── multivariate_model
 │   │           │   ├── prospect_theory.py
-│   │           │   ├── tcn_multivariate.py
+│   │           │   ├── [tcn_multivariate.py](./Temporal-Convolution-Networks-Time-series-forecasting-models)
 │   │           │   └── tcnMultivariateRangeBased.py
 │   │           └── univariate_model
 │   ├── recommendation_models
