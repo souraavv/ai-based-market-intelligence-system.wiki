@@ -12,7 +12,7 @@ This function is used to crawl and process price and arrival data for a specific
 - Input parameters
   - **commodity: str** - Name of a commodity. Eg - 'soyabean'
   - **state: str** - Name of state. Eg - 'Rajasthan'
-  - **date_range: List[str]** - List of dates for which data will be crawled in the format of `%Y-%m-%d`. Eg - '2006-01-01'
+  - **date_range: List[str]** - List of dates for which data will be crawled in the format of `%Y-%m-%d`. Eg - ['2006-01-01']
 
 - Output file path
   - **Raw data:** Eg - For **soyabean** commodity crawled data for a given state and for all months present in supplied dates are stored in `data/crawler_data/raw/soyabean` directory
