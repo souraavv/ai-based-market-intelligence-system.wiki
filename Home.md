@@ -15,6 +15,7 @@ Welcome to the market-intelligence-tool wiki!
 - [How to add a new component to the existing pipeline](./how-to-add-a-new-component-to-the-existing-pipeline)
 - [How to crawl from Agmarknet](./How-to-crawl-from-agmarknet)
 - [How to setup crawler to the odk data](./How-to-setup-crawler-to-the-odk-data)
+- [How to identify a surrogate market for a target market](./How-to-identify-a-surrogate-market-for-a-target-market)
 
 
 ***
