@@ -322,7 +322,7 @@ The `split_train_and_test_data` function splits the merged prices data into trai
     tcn_model = TCNModel(target_state='rajasthan', target_mandi = 'kota',
                          surrogate_state='madhya pradesh', surrogate_mandi = 'mahidpur', 
                          lag_days=3, training_start_date='2006-01-01', recommendation_start_date='2008-01-01',
-                         commodity='soyabean')
+                         commodity='soyabean', forecast_type='shortterm/longterm')
 ```
 
 - `target_state` and `target_mandi` refers to the state and mandi for which we are aiming to generate forecast
@@ -331,6 +331,7 @@ The `split_train_and_test_data` function splits the merged prices data into trai
 - `training_start_date` : This is default set to 2006-Jan and this is also the earliest point of the mandi prices data that we have. Model will start picking the training data from this date
 - `recommendation_start_date`: From which date you want to generate the forecast and recommendation for the farmer cooperatives
 - `commodity` refers to the crop name for which forecast will get generated
+- `forecast_type` can take two values, note spelling must be same **shortterm** and **longterm**, shotterm models are for the purpose of daily forecast for next 30 days and longterm forecast are for the purpose of weekly average forecast for next 12 weeks (roughly 3 months)
 
 
 ## Daily forecast 
