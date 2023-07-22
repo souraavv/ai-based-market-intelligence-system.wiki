@@ -1,4 +1,3 @@
-# Global trading prices crawler
 This module crawls global trading prices of specific commodities from [tradingeconomics](https://tradingeconomics.com/commodities) website.
 
 # PATH
