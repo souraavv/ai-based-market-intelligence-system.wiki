@@ -9,7 +9,7 @@ Welcome to the market-intelligence-tool wiki!
 - [How to add new market in the crawling pipeline](./How-to-add-new-market-in-the-crawling-pipeline)
 - [How to setup conda environment](./how-to-setup-conda-environment)
 - [How to setup cronjob](./how-to-setup-cronjob)
-- [How to add new crop in the crawling pipeline](./how-to-add-new-crop-in-the-crawling-pipeline)
+- [How to identify mandis with frequently reported data for a new commodity](./How-to-identify-mandis-with-frequently-reported-data-for-a-new-commodity)
 - [How to modify/delete/add data to firebase](./how-to-add-data-to-firebase)
 - [How to setup selenium](./how-to-setup-selenium)
 - [How to add a new component to the existing pipeline](./how-to-add-a-new-component-to-the-existing-pipeline)
