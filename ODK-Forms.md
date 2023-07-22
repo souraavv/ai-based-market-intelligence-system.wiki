@@ -1,4 +1,3 @@
-# ODK forms data crawler
 Used to crawl price data from the forms submitted on ODK. This data can be used as a substitute for the days for which price information is not reported on agmarknet for a specific commodity and a specific mandi.
 
 # PATH
