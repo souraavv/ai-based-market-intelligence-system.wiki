@@ -1,4 +1,3 @@
-# ARIMA Imputation
 This module uses ARIMA imputation to fill in missing NAN values from prices or arrivals data. ARIMA imputation is used since it does not consider future values for imputing intermediate missing values.
 
 # PATH
