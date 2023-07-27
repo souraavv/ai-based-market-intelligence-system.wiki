@@ -5,11 +5,12 @@
 Last step is finding surrogate mandi pairs corresponding to each mandi
 ### Given a agricultural commodity - How to find surrogate mandi pairs for a given set of target mandi's 
 
-File Location : `ai-based-market-intelligence-system/code/research_and_analysis/surrogate_analysis/surrogate_mandi_pair.py`
+#### PATH 
+ `ai-based-market-intelligence-system/code/research_and_analysis/surrogate_analysis/surrogate_mandi_pair.py`
 
-API:
+#### API
 
-- `get_surrogate_mandis(mandis_list: list, commodity: str)`
+`get_surrogate_mandis(mandis_list: list, commodity: str)`
   
    INPUT 
    - `mandi_list` is the format of [(state_name, mandi_name), ... ], a list of tuples
