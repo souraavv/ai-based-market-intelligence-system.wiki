@@ -10,8 +10,7 @@ Welcome to the market-intelligence-tool wiki!
 - [How to setup cronjob](./how-to-setup-cronjob)
 
 - [How to identify mandis with frequently reported data for a new commodity](./How-to-identify-mandis-with-frequently-reported-data-for-a-new-commodity)
-- [How to identify a surrogate market for a target market](./How-to-identify-a-surrogate-market-for-a-target-market)
-
+- [How to identify mandis with sufficient data for a commodity and identify it's surrogate mandi][./How-to-indentify-mandis-with-sufficient-data-for-a-commodity-and-identify-it's-surrogate-mandi]
 ***
 ### Code Documentation
 
