@@ -34,5 +34,5 @@ file path:
         - `Correlation value` refer to the mathematical quantity which tell how much two timeseries are correlated (nearer to 1 means highly correlated and nearer to -1 means non-correlated 
    
     - A sample
-     ![A sample table]https://ibb.co/cgV22WV()
+     ![A sample table](https://ibb.co/cgV22WV)
 
