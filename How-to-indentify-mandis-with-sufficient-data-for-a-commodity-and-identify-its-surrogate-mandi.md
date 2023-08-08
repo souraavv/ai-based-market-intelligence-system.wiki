@@ -1,8 +1,13 @@
+file path: 
+
+## Step 1: Select commodity and filter market from a set of states
+
+
+## Step 2: Impute the missing data for the filtered markets
 
 
 
-
-Last step is finding surrogate mandi pairs corresponding to each mandi
+## Step 3: Find the surrogate markets pairs corresponding to each markets
 ### Given a agricultural commodity - How to find surrogate mandi pairs for a given set of target mandi's 
 
 #### PATH 
