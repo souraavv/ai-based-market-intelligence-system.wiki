@@ -33,5 +33,5 @@ file path:
         - If value of `Surrogate mandi` is anything different from above point, then you have found a surrogate mandi and `Lag days` refers the number of days why which `target mandi` lags `surrogate mandi`
         - `Correlation value` refer to the mathematical quantity which tell how much two timeseries are correlated (nearer to 1 means highly correlated and nearer to -1 means non-correlated 
    
-![A sample table fields](https://ibb.co/cgV22WV)
+![A sample table fields](https://pasteboard.co/7pKvdMS1cLRJ.png)
 
