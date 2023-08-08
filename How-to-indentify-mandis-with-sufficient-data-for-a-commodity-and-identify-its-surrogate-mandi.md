@@ -7,8 +7,7 @@ file path:
 
 
 
-## Step 3: Find the surrogate markets pairs corresponding to each markets
-### Given a agricultural commodity - How to find surrogate mandi pairs for a given set of target mandi's 
+## Step 3: Find the surrogate markets pairs corresponding to each markets for the selected commodity
 
 #### PATH 
  `ai-based-market-intelligence-system/code/research_and_analysis/surrogate_analysis/surrogate_mandi_pair.py`
