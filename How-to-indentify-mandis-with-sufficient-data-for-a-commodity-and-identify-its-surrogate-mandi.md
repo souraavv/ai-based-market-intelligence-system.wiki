@@ -1,0 +1,33 @@
+
+
+
+
+Last step is finding surrogate mandi pairs corresponding to each mandi
+### Given a agricultural commodity - How to find surrogate mandi pairs for a given set of target mandi's 
+
+#### PATH 
+ `ai-based-market-intelligence-system/code/research_and_analysis/surrogate_analysis/surrogate_mandi_pair.py`
+
+#### API
+
+`get_surrogate_mandis(mandis_list: list, commodity: str)`
+  
+   INPUT 
+   - `mandi_list` is the format of [(state_name, mandi_name), ... ], a list of tuples
+   - `commodity` refers to the commodity type e.g soyabean, cotton etc
+
+   OUTPUT
+   - output file path: `ai-based-market-intelligence-system/data/analysis_data/commodity.csv`
+
+   - Note that commodity is the variable in the above output file path
+
+   - The output csv is contains columns `Target mandi`, `Surrogate mandi`, `Lag days`, `Correlation`
+
+        - `Target mandi` : Mandi for which you want to find surrogate mandi
+        - `Surrogate mandi`: Surroagate mandi corresponding to the target mandi
+        - Note that if `Surrogate mandi` value is set to `no-surrogate-mandi-found`, then that means there is no surrogate mandi for this target mandi and thus simply ignore the value of `Lag days` and `correlation`
+        - If value of `Surrogate mandi` is anything different from above point, then you have found a surrogate mandi and `Lag days` refers the number of days why which `target mandi` lags `surrogate mandi`
+        - `Correlation value` refer to the mathematical quantity which tell how much two timeseries are correlated (nearer to 1 means highly correlated and nearer to -1 means non-correlated 
+   
+
+
